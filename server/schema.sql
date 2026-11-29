@@ -6,3 +6,9 @@ CREATE TABLE IF NOT EXISTS enrollments (id SERIAL PRIMARY KEY, student_id INTEGE
 CREATE INDEX IF NOT EXISTS idx_students_name ON students(last_name,first_name); CREATE INDEX IF NOT EXISTS idx_students_course ON students(course_id); CREATE INDEX IF NOT EXISTS idx_students_status ON students(enrollment_status); CREATE INDEX IF NOT EXISTS idx_faculty_department ON faculty(department); CREATE INDEX IF NOT EXISTS idx_enrollments_student ON enrollments(student_id);
 
 ALTER TABLE students ADD COLUMN IF NOT EXISTS year_block VARCHAR(20);
+
+-- Atomic yearly sequence for automatically generated YY-NNN student IDs.
+CREATE TABLE IF NOT EXISTS student_id_counters (
+  year_prefix CHAR(2) PRIMARY KEY CHECK (year_prefix ~ '^[0-9]{2}$'),
+  last_number INTEGER NOT NULL CHECK (last_number BETWEEN 0 AND 999)
+);
