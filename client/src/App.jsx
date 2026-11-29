@@ -359,7 +359,6 @@ const configs = {
     writeEndpoint: "/registrar/students",
     key: "studentId",
     fields: [
-      ["studentId", "Student ID"],
       ["firstName", "First name"],
       ["middleName", "Middle name"],
       ["lastName", "Last name"],
@@ -733,7 +732,6 @@ function Manage({ type }) {
                   ) : (
                     <input
                       required={[
-                        "studentId",
                         "firstName",
                         "lastName",
                         "course",
