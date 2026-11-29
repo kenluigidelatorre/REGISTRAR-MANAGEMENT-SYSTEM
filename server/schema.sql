@@ -10,5 +10,5 @@ ALTER TABLE students ADD COLUMN IF NOT EXISTS year_block VARCHAR(20);
 -- Atomic yearly sequence for automatically generated YY-NNN student IDs.
 CREATE TABLE IF NOT EXISTS student_id_counters (
   year_prefix CHAR(2) PRIMARY KEY CHECK (year_prefix ~ '^[0-9]{2}$'),
-  last_number INTEGER NOT NULL CHECK (last_number BETWEEN 0 AND 999)
+  last_number INTEGER NOT NULL CHECK (last_number BETWEEN 0 AND 1000)
 );
