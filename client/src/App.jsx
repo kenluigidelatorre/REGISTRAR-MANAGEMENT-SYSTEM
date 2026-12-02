@@ -692,6 +692,12 @@ function Manage({ type }) {
                       ? "faculty member"
                       : "course"}
                 </h2>
+                {type === "students" && !editing && (
+                  <p className="muted">
+                    Student ID is generated automatically in YY-NNN format
+                    (example: {String(new Date().getFullYear()).slice(-2)}-001).
+                  </p>
+                )}
               </div>
               <button
                 type="button"
