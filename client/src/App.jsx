@@ -31,6 +31,7 @@ import { useAuth } from "./context/AuthContext";
 import api from "./services/api";
 
 function Login() {
+  const STUDENT_ID_PATTERN = /^\d{2}-\d{3}$/;
   const { admin, login } = useAuth();
   const nav = useNavigate();
   const [identity, setIdentity] = useState("");
