@@ -7,6 +7,7 @@ A standalone Registrar module with a React/Vite frontend and an Express/PostgreS
 - Administrator sign-in (JWT; no public administrator registration)
 - Dashboard counts and recent student registrations
 - Student record management (create, view, update, delete)
+- Automatic student IDs in the Library-compatible `YY-NNN` format (for example, `26-001`)
 - Faculty record management
 - Course/program management
 - Enrollment history and enrollment-status updates
